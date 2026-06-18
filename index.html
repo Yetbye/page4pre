@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星幕智娱 - 创业答辩</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #FAF9F6;
+            --bg-secondary: #F5F5F0;
+            --bg-tertiary: #E8E8E4;
+            --bg-accent: #D4D4CF;
+            --ukiyo-blue: #1B4B6F;
+            --ukiyo-red: #E85D4E;
+            --ukiyo-green: #5A8F7B;
+            --ukiyo-yellow: #F4D03F;
+            --ukiyo-pink: #FFB7C5;
+            --ukiyo-indigo: #2E4057;
+            --text-primary: #2C3E50;
+            --text-secondary: #5D6D7E;
+            --text-muted: #95A5A6;
+            --text-light: #FFFFFF;
+            --font-display: 'Noto Serif SC', 'Playfair Display', Georgia, serif;
+            --font-body: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-handwriting: 'Ma Shan Zheng', 'Zhi Mang Xing', cursive;
+            --text-hero: clamp(2.5rem, 6vw, 4.5rem);
+            --text-h1: clamp(1.8rem, 3.5vw, 2.8rem);
+            --text-h2: clamp(1.3rem, 2.5vw, 1.8rem);
+            --text-h3: clamp(1.1rem, 2vw, 1.4rem);
+            --text-body: 1.05rem;
+            --text-small: 0.9rem;
+            --text-caption: 0.75rem;
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 3rem;
+            --space-xl: 5rem;
+            --space-2xl: 7rem;
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 16px;
+            --radius-full: 9999px;
+            --shadow-sm: 0 2px 8px rgba(44, 62, 80, 0.08);
+            --shadow-md: 0 4px 16px rgba(44, 62, 80, 0.12);
+            --shadow-lg: 0 8px 32px rgba(44, 62, 80, 0.16);
+            --shadow-xl: 0 16px 48px rgba(44, 62, 80, 0.20);
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+            --duration: 0.4s;
+            --duration-slow: 0.8s;
+            --container-max-width: 1200px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-size: var(--text-body);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background-color: var(--ukiyo-blue);
+            color: var(--text-light);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            color: var(--ukiyo-blue);
+            text-decoration: none;
+            transition: color var(--duration) var(--ease-out);
+        }
+
+        a:hover {
+            color: var(--ukiyo-red);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: var(--space-md) 0;
+            transition: all var(--duration) var(--ease-out);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(250, 249, 246, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            padding: var(--space-sm) 0;
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            text-decoration: none;
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--ukiyo-blue);
+            letter-spacing: -0.02em;
+        }
+
+        .nav-logo:hover {
+            color: var(--ukiyo-red);
+        }
+
+        .nav-progress {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .nav-progress-text {
+            font-size: var(--text-caption);
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+        }
+
+        .nav-progress-bar {
+            width: 100px;
+            height: 3px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .nav-progress-fill {
+            height: 100%;
+            background: var(--ukiyo-blue);
+            border-radius: var(--radius-full);
+            transition: width 0.3s var(--ease-out);
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: var(--space-xl) 0;
+        }
+
+        .section-alt {
+            background: var(--bg-secondary);
+        }
+
+        .section-dark {
+            background: var(--ukiyo-indigo);
+            color: var(--text-light);
+        }
+
+        .section-dark h1,
+        .section-dark h2,
+        .section-dark h3 {
+            color: var(--text-light);
+        }
+
+        .section-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--bg-primary);
+        }
+
+        .hero-sakura {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .sakura-petal {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--ukiyo-pink);
+            border-radius: 50% 0 50% 50%;
+            opacity: 0.4;
+            animation: sakura-fall linear infinite;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-label {
+            font-size: var(--text-caption);
+            color: var(--ukiyo-red);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-weight: 600;
+            margin-bottom: var(--space-md);
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: var(--text-hero);
+            color: var(--text-primary);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+        }
+
+        .hero-title .highlight {
+            color: var(--ukiyo-blue);
+            position: relative;
+        }
+
+        .hero-title .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: rgba(232, 93, 78, 0.2);
+            z-index: -1;
+        }
+
+        .hero-description {
+            font-size: var(--text-h3);
+            color: var(--text-secondary);
+            line-height: 1.7;
+            max-width: 600px;
+            margin: 0 auto var(--space-lg);
+            font-weight: 400;
+        }
+
+        .hero-questions {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-lg);
+        }
+
+        .question-item {
+            font-size: var(--text-body);
+            color: var(--text-secondary);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            border-left: 3px solid var(--ukiyo-red);
+            text-align: left;
+            transition: all var(--duration) var(--ease-out);
+        }
+
+        .question-item:hover {
+            transform: translateX(8px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: var(--space-lg);
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-xs);
+            color: var(--text-muted);
+            font-size: var(--text-caption);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .scroll-mouse {
+            width: 24px;
+            height: 38px;
+            border: 1.5px solid var(--text-muted);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            padding-top: 8px;
+        }
+
+        .scroll-wheel {
+            width: 3px;
+            height: 8px;
+            background: var(--ukiyo-blue);
+            border-radius: 2px;
+            animation: scrollWheel 1.8s ease-in-out infinite;
+        }
+
+        /* ===== CONTENT GRIDS ===== */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-xl);
+            align-items: center;
+        }
+
+        .content-grid.reverse {
+            direction: rtl;
+        }
+
+        .content-grid.reverse > * {
+            direction: ltr;
+        }
+
+        .content-text {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .section-label {
+            font-size: var(--text-caption);
+            color: var(--ukiyo-red);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: var(--text-h1);
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .section-body {
+            font-size: var(--text-body);
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .section-body strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .content-visual {
+            position: relative;
+        }
+
+        .image-wrapper {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            transition: transform var(--duration-slow) var(--ease-out);
+        }
+
+        .image-wrapper:hover img {
+            transform: scale(1.03);
+        }
+
+        .image-frame {
+            position: absolute;
+            inset: -4px;
+            border-radius: calc(var(--radius-lg) + 4px);
+            border: 2px solid var(--ukiyo-blue);
+            z-index: -1;
+        }
+
+        .image-frame::before {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border: 1px solid var(--ukiyo-red);
+            border-radius: calc(var(--radius-lg) - 2px);
+        }
+
+        /* ===== DATA SHOWCASE ===== */
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-md);
+            max-width: 900px;
+            margin: var(--space-lg) auto 0;
+        }
+
+        .data-card {
+            text-align: center;
+            padding: var(--space-md);
+            background: var(--bg-primary);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--bg-tertiary);
+            transition: all var(--duration) var(--ease-out);
+        }
+
+        .data-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--ukiyo-blue);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .data-number {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--ukiyo-blue);
+            line-height: 1;
+            margin-bottom: var(--space-xs);
+        }
+
+        .data-unit {
+            font-size: var(--text-h3);
+            color: var(--ukiyo-blue);
+            font-weight: 600;
+        }
+
+        .data-label {
+            font-size: var(--text-small);
+            color: var(--text-secondary);
+            margin-top: var(--space-xs);
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            position: relative;
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all var(--duration) var(--ease-out);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--bg-tertiary);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-image {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all var(--duration-slow) var(--ease-out);
+        }
+
+        .card:hover .card-image img {
+            transform: scale(1.04);
+        }
+
+        .card-content {
+            padding: var(--space-md);
+        }
+
+        .card-tag {
+            font-size: var(--text-caption);
+            color: var(--ukiyo-red);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+        }
+
+        .card-title {
+            font-family: var(--font-display);
+            font-size: var(--text-h3);
+            font-weight: 700;
+            margin-bottom: var(--space-xs);
+            transition: color var(--duration) var(--ease-out);
+        }
+
+        .card:hover .card-title {
+            color: var(--ukiyo-blue);
+        }
+
+        .card-desc {
+            font-size: var(--text-small);
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-xs);
+            padding: var(--space-sm) var(--space-md);
+            font-size: var(--text-small);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--duration) var(--ease-out);
+            position: relative;
+            overflow: hidden;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--ukiyo-blue);
+            color: var(--text-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover {
+            background: var(--ukiyo-indigo);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            color: var(--text-light);
+        }
+
+        .btn-secondary {
+            background: var(--ukiyo-red);
+            color: var(--text-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-secondary:hover {
+            background: rgb(209, 74, 60);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            color: var(--text-light);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--ukiyo-blue);
+            border: 2px solid var(--ukiyo-blue);
+        }
+
+        .btn-outline:hover {
+            background: var(--ukiyo-blue);
+            color: var(--text-light);
+            transform: translateY(-2px);
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline {
+            position: relative;
+            padding-left: var(--space-lg);
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--bg-tertiary);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: var(--space-lg);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: calc(var(--space-lg) * -1 - 5px);
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--ukiyo-blue);
+            border: 3px solid var(--bg-primary);
+        }
+
+        .timeline-date {
+            font-family: var(--font-mono);
+            font-size: var(--text-caption);
+            color: var(--ukiyo-red);
+            letter-spacing: 0.1em;
+            margin-bottom: var(--space-xs);
+        }
+
+        .timeline-content {
+            font-size: var(--text-body);
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ===== QUOTE ===== */
+        .quote-block {
+            position: relative;
+            padding: var(--space-lg);
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--bg-tertiary);
+            margin: var(--space-md) 0;
+        }
+
+        .quote-mark {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            line-height: 1;
+            color: var(--ukiyo-blue);
+            opacity: 0.15;
+            margin-bottom: calc(var(--space-md) * -1);
+            user-select: none;
+        }
+
+        .quote-text {
+            font-size: var(--text-h3);
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-style: italic;
+            margin-bottom: var(--space-md);
+        }
+
+        .quote-author {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .quote-role {
+            font-size: var(--text-small);
+            color: var(--text-muted);
+        }
+
+        /* ===== FULL WIDTH IMAGE ===== */
+        .fullwidth-image {
+            width: 100%;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .fullwidth-image img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        /* ===== BUSINESS MODEL ===== */
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: var(--space-sm);
+            margin-top: var(--space-lg);
+        }
+
+        .model-step {
+            text-align: center;
+            padding: var(--space-md) var(--space-sm);
+            background: var(--bg-primary);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--bg-tertiary);
+            transition: all var(--duration) var(--ease-out);
+            position: relative;
+        }
+
+        .model-step:hover {
+            transform: translateY(-4px);
+            border-color: var(--ukiyo-blue);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .model-step:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            right: -18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ukiyo-blue);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .model-icon {
+            font-size: 2rem;
+            margin-bottom: var(--space-xs);
+        }
+
+        .model-title {
+            font-family: var(--font-display);
+            font-size: var(--text-small);
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--space-xs);
+        }
+
+        .model-desc {
+            font-size: var(--text-caption);
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* ===== HANDWRITING ===== */
+        .handwriting {
+            font-family: var(--font-handwriting);
+            color: var(--ukiyo-red);
+            font-size: 1.3em;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes sakura-fall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-12px);
+            }
+        }
+
+        @keyframes scrollWheel {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(14px);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fade-in-up {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fade-in-scale {
+            0% {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+        }
+
+        .animate-on-scroll.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+        .delay-5 { transition-delay: 0.5s; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-lg);
+            }
+
+            .content-grid.reverse {
+                direction: ltr;
+            }
+
+            .data-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .model-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .model-step:nth-child(3)::after {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --space-xl: 3rem;
+                --space-2xl: 5rem;
+            }
+
+            .hero-title {
+                font-size: clamp(2rem, 8vw, 3rem);
+            }
+
+            .hero-description {
+                font-size: var(--text-body);
+            }
+
+            .data-grid {
+                grid-template-columns: 1fr;
+                max-width: 300px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .model-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .model-step:not(:last-child)::after {
+                content: '↓';
+                right: 50%;
+                top: 100%;
+                transform: translateX(50%);
+            }
+
+            .section {
+                padding: var(--space-lg) 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 100px 0 60px;
+            }
+
+            .question-item {
+                font-size: var(--text-small);
+            }
+        }
+
+        /* ===== PAPER TEXTURE ===== */
+        .paper-texture {
+            background-color: var(--bg-primary);
+            background-image:
+                linear-gradient(90deg, rgba(0, 0, 0, 0.015) 1px, transparent 1px),
+                linear-gradient(rgba(0, 0, 0, 0.015) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* ===== SECTION NUMBER ===== */
+        .section-number {
+            font-family: var(--font-display);
+            font-size: clamp(4rem, 10vw, 8rem);
+            font-weight: 700;
+            color: var(--ukiyo-blue);
+            opacity: 0.08;
+            line-height: 1;
+            position: absolute;
+            top: var(--space-lg);
+            right: var(--space-lg);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* ===== COMPETITOR ALERT ===== */
+        .alert-box {
+            background: rgba(232, 93, 78, 0.08);
+            border: 1px solid rgba(232, 93, 78, 0.2);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            margin: var(--space-md) 0;
+        }
+
+        .alert-box .alert-title {
+            font-family: var(--font-display);
+            font-size: var(--text-h3);
+            color: var(--ukiyo-red);
+            margin-bottom: var(--space-xs);
+        }
+
+        .alert-box .alert-text {
+            font-size: var(--text-body);
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ===== BLUE OCEAN ===== */
+        .blue-ocean {
+            background: linear-gradient(135deg, rgba(27, 75, 111, 0.05) 0%, rgba(90, 143, 123, 0.05) 100%);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            border: 1px solid rgba(27, 75, 111, 0.1);
+        }
+
+        .blue-ocean .ocean-title {
+            font-family: var(--font-display);
+            font-size: var(--text-h2);
+            color: var(--ukiyo-blue);
+            margin-bottom: var(--space-sm);
+        }
+
+        .blue-ocean .ocean-text {
+            font-size: var(--text-body);
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span>◈</span>
+                <span>星幕智娱</span>
+            </a>
+            <div class="nav-progress">
+                <span class="nav-progress-text">答辩演示</span>
+                <div class="nav-progress-bar">
+                    <div class="nav-progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section 1: Hero / Opening -->
+    <section class="hero paper-texture" id="section1">
+        <div class="hero-sakura" id="sakuraContainer"></div>
+        <div class="section-container">
+            <div class="hero-content animate-on-scroll">
+                <div class="hero-label">创业答辩 · 2026</div>
+                <h1 class="hero-title">
+                    创造<span class="highlight">数字生命</span>的艺术
+                </h1>
+                <p class="hero-description">
+                    可实时交互的高度拟人全栈虚拟偶像
+                </p>
+                <div class="hero-questions">
+                    <div class="question-item animate-on-scroll delay-1">
+                        我们和他们的项目，对用户与市场真的熟悉吗？
+                    </div>
+                    <div class="question-item animate-on-scroll delay-2">
+                        项目放在市场上真的能够实现盈利吗？
+                    </div>
+                    <div class="question-item animate-on-scroll delay-3">
+                        用户真的愿意买单吗？
+                    </div>
+                </div>
+                <p class="section-body" style="color: var(--text-muted); font-size: var(--text-small);">
+                    今天我更愿意以一个经历者的视角，讲一讲我和项目的故事
+                </p>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span>向下滚动</span>
+        </div>
+    </section>
+
+    <!-- Section 2: Project Introduction -->
+    <section class="section" id="section2">
+        <div class="section-number">01</div>
+        <div class="section-container">
+            <div class="content-grid">
+                <div class="content-text animate-on-scroll">
+                    <div class="section-label">项目介绍</div>
+                    <h2 class="section-title">
+                        可实时交互的<br>高度拟人全栈虚拟偶像
+                    </h2>
+                    <p class="section-body">
+                        我们的项目是可实时交互的高度拟人全栈虚拟偶像。像是这样，我们同时与<strong>文旅高度绑定</strong>，这就是我为珠海设计的虚拟形象。
+                    </p>
+                    <p class="section-body">
+                        这是我们产品的UI界面，高度真实的数字人，能够实现24小时不间断的互动体验。
+                    </p>
+                    <div class="data-grid" style="margin-top: var(--space-md);">
+                        <div class="data-card">
+                            <div class="data-number">14<span class="data-unit">B</span></div>
+                            <div class="data-label">模型参数</div>
+                        </div>
+                        <div class="data-card">
+                            <div class="data-number">1.21<span class="data-unit">s</span></div>
+                            <div class="data-label">端到端延迟</div>
+                        </div>
+                        <div class="data-card">
+                            <div class="data-number">∞</div>
+                            <div class="data-label">稳定时长</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-visual animate-on-scroll delay-2">
+                    <div class="image-wrapper">
+                        <img src="images/ui-interface.png" alt="产品UI界面">
+                        <div class="image-frame"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Origin & Technology -->
+    <section class="section section-alt" id="section3">
+        <div class="section-number">02</div>
+        <div class="section-container">
+            <div class="content-grid reverse">
+                <div class="content-visual animate-on-scroll">
+                    <div class="image-wrapper">
+                        <img src="images/project-showcase.png" alt="项目展示">
+                        <div class="image-frame"></div>
+                    </div>
+                </div>
+                <div class="content-text animate-on-scroll delay-2">
+                    <div class="section-label">技术起源</div>
+                    <h2 class="section-title">
+                        从一篇CHI论文<br>到前沿探索
+                    </h2>
+                    <p class="section-body">
+                        这样的idea我在<strong>去年11月</strong>大概产生，理念主要是受一篇<strong>CHI的论文</strong>启发。后面去看了一些技术的论文，发现这正是学界刚刚出现的。
+                    </p>
+                    <p class="section-body">
+                        刚好就在那一两个月出现了这样的工作。甚至学界都不太认可这些太过前沿的东西，因为有篇文章的作者被顶会拒稿了。
+                    </p>
+                    <div class="quote-block">
+                        <div class="quote-mark">"</div>
+                        <p class="quote-text">
+                            审稿人认为这不知道有什么实际意义，但是今年数字人的工作就爆发了。
+                        </p>
+                    </div>
+                    <p class="section-body">
+                        我和作者交流过，我们坚信这项技术将改变虚拟偶像行业的未来。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Market Validation -->
+    <section class="section" id="section4">
+        <div class="section-number">03</div>
+        <div class="section-container">
+            <div class="content-grid">
+                <div class="content-text animate-on-scroll">
+                    <div class="section-label">市场验证</div>
+                    <h2 class="section-title">
+                        尤里获得身份证<br>行业蓝海已现
+                    </h2>
+                    <p class="section-body">
+                        即便这样，我也没有成为虚拟偶像领域第一个吃螃蟹的人。我们新一代的虚拟偶像已经有成功的案例或竞品了。
+                    </p>
+                    <p class="section-body">
+                        <strong>尤里</strong>是今年3月份获得北京经开区的身份证，也就是说现在的数字人可能像人一样已经拥有了法律上的权益。
+                    </p>
+                    <p class="section-body">
+                        可以看到她代言的广告是非常的成功的，像<strong>VIVO</strong>这样的代言费我也只能想象。
+                    </p>
+                    <div class="blue-ocean" style="margin-top: var(--space-md);">
+                        <div class="ocean-title">蓝海市场</div>
+                        <p class="ocean-text">
+                            这已经回答了之前的问题了——这个行业是<strong>蓝海</strong>。
+                        </p>
+                    </div>
+                </div>
+                <div class="content-visual animate-on-scroll delay-2">
+                    <div class="image-wrapper">
+                        <img src="images/yuri-case.png" alt="尤里案例">
+                        <div class="image-frame"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Competition Analysis -->
+    <section class="section section-alt" id="section5">
+        <div class="section-number">04</div>
+        <div class="section-container">
+            <div class="content-grid reverse">
+                <div class="content-visual animate-on-scroll">
+                    <div class="image-wrapper">
+                        <img src="images/alibaba-competitor.png" alt="阿里云数字人">
+                        <div class="image-frame"></div>
+                    </div>
+                </div>
+                <div class="content-text animate-on-scroll delay-2">
+                    <div class="section-label">竞争分析</div>
+                    <h2 class="section-title">
+                        技术竞争的<br>现实挑战
+                    </h2>
+                    <p class="section-body">
+                        说点悲观的，那我们的项目在市场上现在有技术竞争力吗？一两周前应该是有的。
+                    </p>
+                    <div class="alert-box">
+                        <div class="alert-title">⚠ 竞争警报</div>
+                        <p class="alert-text">
+                            5天前我才发现<strong>阿里云的数字人服务升级了</strong>，实时交互！和我们的理念不谋而合，说实话有点万念俱灰的感受，很快我们技术会被超越和碾压的。
+                        </p>
+                    </div>
+                    <p class="section-body">
+                        到时候所有<strong>中小企业</strong>（特别是直播带货）的份额是很难拿到的。
+                    </p>
+                    <p class="section-body" style="color: var(--ukiyo-red);">
+                        <span class="handwriting">但危机中往往蕴含着转机...</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Business Model -->
+    <section class="section" id="section6">
+        <div class="section-number">05</div>
+        <div class="section-container">
+            <div style="text-align: center; margin-bottom: var(--space-xl);">
+                <div class="section-label animate-on-scroll">商业模式</div>
+                <h2 class="section-title animate-on-scroll delay-1" style="max-width: 700px; margin: 0 auto;">
+                    垂类AI虚拟艺人矩阵<br>+ 控制权交易参与式经济
+                </h2>
+                <p class="section-body animate-on-scroll delay-2" style="max-width: 600px; margin: var(--space-md) auto 0;">
+                    这必须要讲讲我们的商业模式——打造塔罗、音乐、游戏等垂类AI虚拟艺人矩阵，首创<strong>"控制权交易"</strong>参与式经济。
+                </p>
+            </div>
+
+            <div class="fullwidth-image animate-on-scroll delay-3" style="margin-bottom: var(--space-xl);">
+                <img src="images/business-model.png" alt="商业模式">
+            </div>
+
+            <div class="model-grid animate-on-scroll delay-4">
+                <div class="model-step">
+                    <div class="model-icon">👤</div>
+                    <div class="model-title">用户入口</div>
+                    <div class="model-desc">粉丝进入平台</div>
+                </div>
+                <div class="model-step">
+                    <div class="model-icon">💳</div>
+                    <div class="model-title">付费获取</div>
+                    <div class="model-desc">购买控制权</div>
+                </div>
+                <div class="model-step">
+                    <div class="model-icon">🎵</div>
+                    <div class="model-title">权限矩阵</div>
+                    <div class="model-desc">歌曲/服装/对话</div>
+                </div>
+                <div class="model-step">
+                    <div class="model-icon">🤝</div>
+                    <div class="model-title">共创过程</div>
+                    <div class="model-desc">深度参与互动</div>
+                </div>
+                <div class="model-step">
+                    <div class="model-icon">📈</div>
+                    <div class="model-title">价值输出</div>
+                    <div class="model-desc">价值增长</div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: var(--space-xl);">
+                <p class="section-body animate-on-scroll" style="font-size: var(--text-h3); color: var(--text-primary); max-width: 700px; margin: 0 auto;">
+                    用户可通过付费获取AI艺人的<strong>歌曲指定</strong>、<strong>服装更换</strong>、<strong>1V1深度对话</strong>甚至<strong>性格走向调整权</strong>
+                </p>
+                <p class="section-body animate-on-scroll delay-1" style="margin-top: var(--space-md); color: var(--ukiyo-red);">
+                    <span class="handwriting">实现从"被动打赏"到"主动共创"的消费升级</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="section section-dark" style="min-height: auto; padding: var(--space-xl) 0;">
+        <div class="section-container" style="text-align: center;">
+            <h2 style="font-family: var(--font-display); font-size: var(--text-h1); margin-bottom: var(--space-md); color: var(--text-light);">
+                感谢聆听
+            </h2>
+            <p style="color: var(--bg-accent); font-size: var(--text-body); margin-bottom: var(--space-lg);">
+                星幕智娱 · 创造数字生命的艺术
+            </p>
+            <div style="display: flex; justify-content: center; gap: var(--space-md);">
+                <a href="#section1" class="btn btn-outline" style="border-color: var(--text-light); color: var(--text-light);">
+                    回到顶部
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sakura falling effect
+        function createSakura() {
+            const container = document.getElementById('sakuraContainer');
+            if (!container) return;
+
+            const petal = document.createElement('div');
+            petal.className = 'sakura-petal';
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDuration = (Math.random() * 5 + 8) + 's';
+            petal.style.animationDelay = Math.random() * 5 + 's';
+            petal.style.width = (Math.random() * 8 + 8) + 'px';
+            petal.style.height = petal.style.width;
+
+            container.appendChild(petal);
+
+            setTimeout(() => {
+                petal.remove();
+            }, 15000);
+        }
+
+        // Create sakura petals periodically
+        setInterval(createSakura, 800);
+
+        // Initial batch
+        for (let i = 0; i < 15; i++) {
+            setTimeout(createSakura, i * 200);
+        }
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            lastScroll = currentScroll;
+        });
+
+        // Progress bar
+        const progressFill = document.getElementById('progressFill');
+        const sections = document.querySelectorAll('.section, .hero');
+        const totalSections = sections.length;
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (scrollTop / docHeight) * 100;
+            progressFill.style.width = progress + '%';
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add loaded class for initial animations
+        window.addEventListener('load', () => {
+            document.body.classList.add('loaded');
+        });
+    </script>
+</body>
+</html>
